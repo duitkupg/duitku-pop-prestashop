@@ -1,5 +1,5 @@
 <?php
-
+use PrestaShop\PrestaShop\Adapter\Order\Repository\OrderRepository;
 class DuitkuPopValidationModuleFrontController extends ModuleFrontController
 {
 
@@ -43,7 +43,7 @@ class DuitkuPopValidationModuleFrontController extends ModuleFrontController
       $phoneNumber = $billing_address->phone;
     }
 
-    $order = Order::getOrderByCartId($cart_id);
+    $order = Order::getIdByCartId($cart_id);
     //$signature = md5($merchantcode.(string)$order.(int)$amount.$apikey);
 
     $tstamp = round(microtime(true) * 1000);
@@ -182,14 +182,14 @@ class DuitkuPopValidationModuleFrontController extends ModuleFrontController
       if ($respond->statusCode == "00") {
         if ($uimode == 'popup') {
           $statRespond = $duitkupop->validateInvoice($respond->reference);
-          Tools::redirectLink($statRespond['redirect_url']);
+          Tools::redirect($statRespond['redirect_url']);
         } else {
           $statRespond = $duitkupop->validateInvoice($respond->paymentUrl);
-          Tools::redirectLink($statRespond['redirect_url']);
+          Tools::redirect($statRespond['redirect_url']);
         }
       } else {
         $message = $duitkupop->warningInvoice($server_output, $amount);
-        Tools::redirectLink($message['warning_url']);
+        Tools::redirect($message['warning_url']);
       }
     } catch (Exception $e) {
       echo $e->getMessage();

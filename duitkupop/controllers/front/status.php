@@ -41,7 +41,7 @@ class DuitkuPopStatusModuleFrontController extends ModuleFrontController
 
       $url_respond = $duitkupop->statusTransaction($respondStatus);
 
-      Tools::redirectLink($url_respond['return_url']);
+      Tools::redirect($url_respond['return_url']);
     } else {
       if ($_GET['resultCode'] == '00') {
         $orderId = $_GET['merchantOrderId'];
@@ -70,14 +70,14 @@ class DuitkuPopStatusModuleFrontController extends ModuleFrontController
 
         $url_respond = $duitkupop->statusTransaction($respondStatus);
 
-        Tools::redirectLink($url_respond['return_url']);
+        Tools::redirect($url_respond['return_url']);
       } else {
         $objectParam = new stdClass();
         $objectParam->statusCode = isset($_GET['resultCode']) ? $_GET['resultCode'] : null;
         $objectParam->merchantOrderId = isset($_GET['merchantOrderId']) ? $_GET['merchantOrderId'] : null;
         $objectParam->reference = isset($_GET['reference']) ? $_GET['reference'] : null;
         $url_respond = $duitkupop->statusTransaction($objectParam);
-        Tools::redirectLink($url_respond['return_url']);
+        Tools::redirect($url_respond['return_url']);
       }
     }
   }
