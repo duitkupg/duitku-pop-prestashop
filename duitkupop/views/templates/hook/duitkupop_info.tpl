@@ -13,7 +13,7 @@
 <div class="alert alert-info">
   <div class="flex-container">
     <div>
-      <img src="../modules/duitkupop/logo.png" />
+      <img src="../../../../../../modules/duitkupop/logo.png" />
     </div>
     <div>
       Duitku Social Payment Gateway
