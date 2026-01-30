@@ -53,6 +53,7 @@ class DuitkuPopValidationModuleFrontController extends ModuleFrontController
     $params = array(
       'paymentAmount' => (int)$amount,
       'paymentMethod' => '',
+      'customerVaName' => $billing_address->firstname . " " . $billing_address->lastname,
       'expiryPeriod' => (int)$expiry_period,
       'callbackUrl' => $domain . __PS_BASE_URI__ . 'index.php?fc=module&module=duitkupop&controller=status?notify=callback',
       'returnUrl' => $domain . __PS_BASE_URI__ . 'index.php?fc=module&module=duitkupop&controller=status',
