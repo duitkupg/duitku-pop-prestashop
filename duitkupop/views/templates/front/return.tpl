@@ -29,7 +29,7 @@
 		</h3> <br/>
 
 		<div class="text-xs-center">
-			{if ($statusCode == '00')}
+			{if ($payment_status == 'success')}
 			<p>
 				<b><h3 class="alert alert-success"> <i class="material-icons">done</i> {l s='Your payment on '} {$shop_name} {' is succeed'}</h3></b>
 			</p>
@@ -37,14 +37,14 @@
 				{l s='If you have questions, comments or concerns, please contact our' mod='duitkupop'} <a href="{$link->getPageLink('contact', true)}">{l s='expert customer support team. ' mod='duitkupop'}</a><br/><br/>
 			</p>
 			<a href="{$link->getPageLink('history', true)}" title="{l s='Back to orders'}" class="button-exclusive btn btn-primary">{l s='view order history'}</a>
-			{elseif $statusCode == '01'}
+			{elseif $payment_status == 'pending'}
 			<p>
 				<b><h3 class="alert alert-info"> <i class="material-icons">schedule</i> {l s='Awaiting your payment' mod='duitkupop'}</h3></b>
 			</p>
 			<p class="warning">
 				{l s='Please complete your payment as instructed before. Check your email for instruction. Thank You!'}
 			</p>
-			{elseif $statusCode == '02'}
+			{elseif $payment_status == 'failed'}
 			<p>
 				<b><h3 class="alert alert-danger">  <i class="material-icons">warning</i> {l s='Payment Failed!' mod='duitkupop'}</h3></b>
 			</p>
