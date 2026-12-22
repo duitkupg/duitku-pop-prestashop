@@ -249,11 +249,11 @@ class DuitkuPop extends PaymentModule
       }
     }
 
-    $return_url = $this->context->link->getModuleLink($this->name, 'return', ['merchantOrderId' => $respond->merchantOrderId, 'statusCode' => $respond->statusCode, 'reference' => $respond->reference]);
-    $data = array(
-      "return_url" => $return_url
-    );
-    return $data;
+    // $return_url = $this->context->link->getModuleLink($this->name, 'return', ['merchantOrderId' => $respond->merchantOrderId, 'statusCode' => $respond->statusCode, 'reference' => $respond->reference]);
+    // $data = array(
+    //   "return_url" => $return_url
+    // );
+    return "Callback Successfully Received";
   }
 
   public function renderForm()
