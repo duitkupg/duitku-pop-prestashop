@@ -71,7 +71,7 @@ var libraryDuitkuPop = function(event) {
         });
         checkoutExecuted = true;
       } catch (e) {
-        if (execCount >= 20) {
+        if (countExecute >= 20) {
           location.reload();
           checkoutButton.innerHTML = "Reloading...";
           return;

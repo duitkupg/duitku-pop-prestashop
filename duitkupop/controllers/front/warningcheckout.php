@@ -12,7 +12,7 @@ class DuitkuPopWarningcheckoutModuleFrontController extends ModuleFrontControlle
     $message = $this->context->cookie->warningMessage; 
     $amount = $this->context->cookie->amountMessage; 
     
-    $moduleReturnUrl = $this->context->link->getModuleLink('duitkupop','status');
+    $moduleReturnUrl = $this->context->link->getModuleLink('duitkupop','return');
 
     $this->context->smarty->assign(array(
       'messageWarning' => $message,

@@ -10,7 +10,7 @@ class DuitkuPopProcesscheckoutModuleFrontController extends ModuleFrontControlle
     $this->display_column_right = false;
     parent::initContent();
 
-    $moduleReturnUrl = $this->context->link->getModuleLink('duitkupop','status');
+    $moduleReturnUrl = $this->context->link->getModuleLink('duitkupop','return');
     $plugin_status = Configuration::get('DUITKU_PLUGIN_STATUS');
     $endpoint = Configuration::get('DUITKU_ENDPOINT');
 
@@ -21,7 +21,6 @@ class DuitkuPopProcesscheckoutModuleFrontController extends ModuleFrontControlle
     }
 
     $this->context->smarty->assign(array(
-      'merchantOrderId' => $cart->id,
       'library_url' => $url_lib,
       'referenceNumber' => $_GET['reference_number'],
       'this_path' => $this->module->getPathUri(),

@@ -48,14 +48,13 @@ class DuitkuPopValidationModuleFrontController extends ModuleFrontController
 
     $tstamp = round(microtime(true) * 1000);
     $mcode = $merchantcode;
-    $header_signature = hash('sha256', $mcode . $tstamp . $apikey);
 
     $params = array(
       'paymentAmount' => (int)$amount,
       'paymentMethod' => '',
       'expiryPeriod' => (int)$expiry_period,
-      'callbackUrl' => $domain . __PS_BASE_URI__ . 'index.php?fc=module&module=duitkupop&controller=status?notify=callback',
-      'returnUrl' => $domain . __PS_BASE_URI__ . 'index.php?fc=module&module=duitkupop&controller=status',
+      'callbackUrl' => $this->context->link->getModuleLink('duitkupop', 'status', ['notify' => 'callback']),
+      'returnUrl' => $this->context->link->getModuleLink('duitkupop', 'return', []),
       'merchantOrderId' => (string)$order,
       'productDetails' => 'Order ' . $order,
       'additionalParam' => (string)$cart->id,
@@ -155,20 +154,28 @@ class DuitkuPopValidationModuleFrontController extends ModuleFrontController
     // $duitkucheckout = new DuitkuCheckout();
     // $reference = $duitkucheckout->validationProcess($params);
 
+    $header_signature = hash_hmac('sha256', $mcode . $tstamp . hash('sha256', json_encode($params,JSON_UNESCAPED_SLASHES)) , $apikey);
+
     $url = $endpoint . '/api/merchant/createInvoice';
     $duitkupop = new DuitkuPop();
+
+    PrestaShopLogger::addLog(
+        'Duitku Generate: order ' . (string)$order . ' with request ' . json_encode($params,JSON_UNESCAPED_SLASHES),
+        2
+    );
 
     try {
       $ch = curl_init();
       curl_setopt($ch, CURLOPT_HTTPHEADER, array(
         'Content-Type: application/json',
+        'x-duitku-signature-version: 2',
         'x-duitku-signature: ' . $header_signature,
         'x-duitku-timestamp: ' . $tstamp,
         'x-duitku-merchantCode: ' . $mcode
       ));
       curl_setopt($ch, CURLOPT_URL, $url);
       curl_setopt($ch, CURLOPT_POST, 1);
-      curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($params));
+      curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($params,JSON_UNESCAPED_SLASHES));
 
       // Receive server response ...
       curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
